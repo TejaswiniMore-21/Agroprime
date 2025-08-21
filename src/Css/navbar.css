@@ -1,0 +1,94 @@
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  cursor: pointer;
+  padding: 10px;
+  color: white;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 30px;
+  background-color: #f9f9f9;
+  min-width: 150px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+  flex-direction: column;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 10px 12px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+.hamburger {
+  display: none;
+}
+
+.nav-logo {
+  height: 70px;
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex !important;
+    flex-direction: column;
+    cursor: pointer;
+    margin-right: 10px;
+  }
+
+   .nav-links {
+    display: none;
+    flex-direction: column;
+    background-color: white;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links.open {
+    display: flex; /* shown when menuOpen is true */
+  }
+
+  .nav-links a,
+  .nav-links .dropdown {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .dropdown-content {
+    position: relative;
+    box-shadow: none;
+  }
+
+  .nav-logo {
+    height: 40px;
+    width: auto;
+  }
+  .dropdown:hover .dropdown-content {
+    display: none; /* disable hover open on mobile */
+  }
+
+  /* Instead, use a class when dropdown is opened by click */
+  .dropdown.active .dropdown-content {
+    display: flex;
+  }
+}
